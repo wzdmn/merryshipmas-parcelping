@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ParcelPing — Cross-Border Parcel Exception Resolver</title>
+<meta name="description" content="Diagnose a stuck cross-border parcel and resolve it step by step: documents, address fix, revised ETA and a bilingual support message. No login.">
+<style>
+:root{--ink:#14213d;--mut:#5b6b82;--bg:#f4f7fb;--card:#fff;--line:#dbe4ef;--blue:#1769e0;--teal:#0a8a7a;--amber:#b45309;--red:#b42318;--radius:16px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--blue)}header{background:#0d1b33;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.logo{font-weight:800;font-size:20px}.logo span{color:#5eead4}.tag{font-size:13px;color:#c7d5ea}
+.wrap{max-width:1080px;margin:0 auto;padding:22px 16px 60px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+h1{font-size:clamp(28px,4.5vw,44px);line-height:1.08;margin:8px 0 12px}h2{font-size:20px;margin:0 0 10px}h3{font-size:15px;margin:18px 0 8px}
+.lede{color:var(--mut);font-size:17px;line-height:1.55}.pill{display:inline-block;background:#e0f2f1;color:#065f56;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 4px 18px rgba(20,33,61,.05);margin-bottom:16px}
+label{font-size:13px;font-weight:700;display:block;margin:12px 0 5px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #b9c7da;border-radius:10px;font:inherit;background:#fff}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;background:var(--blue);color:#fff}
+button.secondary{background:#e8eff8;color:var(--ink)}button.teal{background:var(--teal)}button:disabled{opacity:.5;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{background:#eef4ff;color:#174a8b;border:1px solid #c9dcfb;padding:7px 10px;border-radius:999px;font-size:13px;cursor:pointer;font-weight:600}
+.small{font-size:13px;color:var(--mut);line-height:1.5}.warn{background:#fff7e6;border:1px solid #f2d49b;border-radius:10px;padding:10px 12px;font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:#f0f5fc;border-radius:12px;padding:12px}.stat b{display:block;font-size:19px}.stat span{font-size:12px;color:var(--mut)}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800}.b-red{background:#fde8e5;color:var(--red)}.b-amber{background:#fef3c7;color:var(--amber)}.b-teal{background:#d7f5ee;color:#065f56}.b-blue{background:#e0ebff;color:#174a8b}
+.timeline{list-style:none;padding:0;margin:10px 0}.timeline li{padding:8px 0 8px 22px;border-left:3px solid var(--line);position:relative}.timeline li:before{content:"";position:absolute;left:-7px;top:13px;width:11px;height:11px;border-radius:50%;background:var(--blue)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #eef2f7}.check input{width:auto;margin-top:3px}
+.bar{height:12px;background:#e6edf5;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+pre{white-space:pre-wrap;background:#0d1b33;color:#e8f1ff;border-radius:12px;padding:14px;font-size:14px;line-height:1.55}
+.err{color:var(--red);font-size:13px;min-height:18px}.ok{color:var(--teal);font-weight:700}
+.hidden{display:none}footer{color:var(--mut);font-size:13px;line-height:1.6}
+@media(max-width:820px){.hero,.grid2,.grid3{grid-template-columns:1fr}h1{font-size:30px}}
+</style>
+</head>
+<body>
+<header><div class="logo">📦 Parcel<span>Ping</span></div><div class="tag">Cross-border parcel exception resolver · No login · Works on mobile</div></header>
+<main class="wrap">
+<section class="hero">
+<div>
+<span class="pill">15-SECOND DIAGNOSIS</span>
+<h1>Your parcel is stuck.<br>Find out why — and fix it.</h1>
+<p class="lede">Enter a tracking ID and ParcelPing turns a vague “exception” scan into a clear diagnosis, a step-by-step fix, a revised delivery estimate, and a ready-to-send support message in English and 中文.</p>
+<p class="warn"><strong>Demo data notice:</strong> the parcels below are <strong>synthetic sample data</strong> for this build sprint. ParcelPing does not connect to any real carrier and cannot change a real shipment. The workflow, checklists and message drafts are the real product.</p>
+<div class="grid3">
+<div class="stat"><b>4</b><span>exception types covered</span></div>
+<div class="stat"><b>0</b><span>logins or sign-ups</span></div>
+<div class="stat"><b>EN / 中文</b><span>support message drafts</span></div>
+</div>
+</div>
+<div class="card" id="diagnose-card">
+<h2>1 · Diagnose a parcel</h2>
+<label for="tracking">Tracking ID</label>
+<input id="tracking" value="PP-CUSTOMS-1042" autocomplete="off" placeholder="e.g. PP-CUSTOMS-1042">
+<label for="symptom">If your ID is not a sample, what does the last scan say?</label>
+<select id="symptom">
+<option value="">— use the tracking ID —</option>
+<option value="customs">Held / awaiting clearance or documents</option>
+<option value="address">Address problem / unable to deliver</option>
+<option value="delay">Delayed / no movement for days</option>
+<option value="damage">Damaged / repacked / leaking</option>
+</select>
+<p style="margin:14px 0 4px"><button id="diagnoseBtn" style="width:100%">Diagnose now →</button></p>
+<p class="small">Try a sample (one tap = full diagnosis):</p>
+<div class="chips" id="samples"></div>
+<p class="err" id="diagErr" role="alert"></p>
+</div>
+</section>
+
+<section id="result" class="hidden" aria-live="polite">
+<div class="card">
+<h2>2 · Diagnosis <span id="sevBadge" class="badge b-amber"></span></h2>
+<div class="grid3">
+<div class="stat"><span>Exception</span><b id="rType"></b></div>
+<div class="stat"><span>Lane</span><b id="rLane" style="font-size:15px"></b></div>
+<div class="stat"><span>Reference code</span><b id="rRef"></b></div>
+</div>
+<p id="rWhat" style="line-height:1.6"></p>
+<p class="small" id="rRisk"></p>
+<h3>What happened (sample scan history)</h3>
+<ul class="timeline" id="rTimeline"></ul>
+</div>
+
+<div class="grid2">
+<div class="card">
+<h2>3 · Fix it, step by step</h2>
+<div class="bar"><i id="progBar"></i></div>
+<p class="small"><span id="progText">0%</span> complete · tick each step as you do it. Progress is saved on this device.</p>
+<div id="steps"></div>
+<h3>Documents / evidence checklist</h3>
+<div id="docs"></div>
+</div>
+<div>
+<div class="card">
+<h2>4 · Revised ETA</h2>
+<div class="grid2">
+<div class="stat"><span>Original estimate</span><b id="etaOrig"></b></div>
+<div class="stat"><span>Revised estimate</span><b id="etaNew"></b></div>
+</div>
+<label for="delayDays">Extra days before you can act (0–14)</label>
+<input id="delayDays" type="range" min="0" max="14" value="0">
+<p class="small" id="etaNote"></p>
+</div>
+<div class="card" id="addrCard">
+<h2>5 · Correct the delivery address</h2>
+<p class="small">Required for address exceptions; optional otherwise. Validated locally — nothing is sent anywhere.</p>
+<label>Recipient name</label><input id="aName" placeholder="Li Wei">
+<label>Street address</label><input id="aStreet" placeholder="88 Nanjing Road, Apt 1204">
+<div class="grid2"><div><label>City</label><input id="aCity" placeholder="Shanghai"></div>
+<div><label>Postal code</label><input id="aPostal" placeholder="200001"></div></div>
+<div class="grid2"><div><label>Country</label><input id="aCountry" placeholder="China"></div>
+<div><label>Phone (with country code)</label><input id="aPhone" placeholder="+86 138 0000 0000"></div></div>
+<p style="margin-top:12px"><button class="secondary" id="addrBtn">Validate address</button></p>
+<p id="addrMsg" class="small"></p>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>6 · Message the carrier / seller</h2>
+<p class="small">Generated from your diagnosis. Review it, then copy and send it through the carrier's or seller's own channel.</p>
+<div class="grid2"><div><label>Your name</label><input id="mName" placeholder="Li Wei"></div>
+<div><label>Order no. (optional)</label><input id="mOrder" placeholder="ORD-2026-001"></div></div>
+<p style="margin:12px 0"><button class="teal" id="genMsg">Generate EN + 中文 message</button></p>
+<div class="grid2">
+<div><h3>English</h3><pre id="msgEn">—</pre><button class="secondary copyBtn" data-target="msgEn">Copy English</button></div>
+<div><h3>中文</h3><pre id="msgZh">—</pre><button class="secondary copyBtn" data-target="msgZh">复制中文</button></div>
+</div>
+<p id="copyMsg" class="ok"></p>
+</div>
+
+<div class="card">
+<h2>Resolution status</h2>
+<p id="statusText" class="small">Complete every step above to mark this exception ready to submit.</p>
+<button id="resolveBtn" disabled>Mark ready to submit ✓</button>
+<p id="resolvedText" class="ok"></p>
+</div>
+</section>
+
+<section class="grid2">
+<div class="card">
+<h2>💬 Try it &amp; tell us what broke</h2>
+<p class="small">Peer / user feedback for this build sprint. Saved only in your browser (localStorage) — export it and send it to the builder. No account, no tracking.</p>
+<label>Your name or handle</label><input id="fName" placeholder="e.g. Alex (peer builder)">
+<label>How clear was the diagnosis? (1–5)</label>
+<select id="fRating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+<label>What worked?</label><textarea id="fGood" rows="2"></textarea>
+<label>Where did you hesitate or get stuck?</label><textarea id="fBad" rows="2"></textarea>
+<p style="margin-top:12px"><button id="fSave">Save feedback</button> <button class="secondary" id="fExport">Export feedback (JSON)</button></p>
+<p id="fMsg" class="small"></p>
+<ul id="fList" class="small"></ul>
+</div>
+<div class="card">
+<h2>🚢 Ship log (v1 → v2)</h2>
+<ul class="small" style="line-height:1.7">
+<li><strong>v1 (Dec 14):</strong> tracking-ID diagnosis for 4 exception types, step wizard, document checklist, ETA recalculation, bilingual support drafts, reference code.</li>
+<li><strong>v2 (Dec 14, same-day iteration):</strong> address validation with field-level errors, progress saved on-device, feedback capture + JSON export, peer-gate tracker below, mobile layout pass.</li>
+<li><strong>Next:</strong> real peer feedback → one feedback-driven update before the deadline (recorded in SHIP-LOG.md).</li>
+</ul>
+<h3>2/2/1 peer-feedback gate tracker (builder)</h3>
+<div id="gate"></div>
+<p class="small">Gate = give 2 peer reviews + receive 2 peer reviews + ship 1 feedback-driven update, before Dec 19 23:59 PT.</p>
+</div>
+</section>
+<footer>
+ParcelPing is an independent demo built for the Merry Shipmas (NERDCONF) Open build challenge. Sample parcels are synthetic; ETAs are illustrative estimates, not carrier commitments. For a real shipment, always confirm documents and deadlines with your carrier or customs broker.
+</footer>
+</main>
+<script>
+/*__LOGIC_START__*/
+const EXCEPTIONS={
+ customs:{label:"Customs hold",labelZh:"海关扣留/待清关",severity:"Action needed",baseDays:6,
+  what:"Customs is holding the parcel pending documents or duty payment. The carrier usually cannot release it until the importer (you or your broker) provides what customs asked for.",
+  risk:"Risk if ignored: storage fees, return to sender, or seizure after the local deadline (often 7–30 days).",
+  steps:["Read the hold notice and note the exact reason code","Gather every document in the checklist below","Submit documents to the carrier/broker and keep the submission receipt","Pay any assessed duty/tax through the official channel only","Confirm release and ask for the new delivery date in writing"],
+  docs:["Commercial invoice with itemised values","Packing list (weights & quantities)","Proof of payment / order screenshot","Recipient ID or tax ID if requested","Product certificates if the notice asks (e.g. battery, cosmetics)"]},
+ address:{label:"Address problem",labelZh:"地址问题",severity:"Action needed",baseDays:3,
+  what:"The carrier could not deliver because the address is incomplete, wrong, or the recipient was unreachable. The parcel is usually held at a local depot for a limited number of days.",
+  risk:"Risk if ignored: return to sender after the depot hold window (often 3–7 days) and a reshipping fee.",
+  steps:["Check the address on the order against your ID/lease spelling","Correct the address in the form below and validate it","Send the corrected address + phone to the carrier before the hold expires","Ask for redelivery or depot pickup and note the deadline","Keep your phone reachable on the redelivery day"],
+  docs:["Corrected address in local-language format","Recipient phone with country code","Order confirmation showing the original address","ID for depot pickup if you choose pickup"]},
+ delay:{label:"Transit delay",labelZh:"运输延误",severity:"Monitor",baseDays:5,
+  what:"The parcel has stopped moving or missed its planned connection. Common causes: hub congestion, weather, flight/linehaul cancellation, or a missed export scan.",
+  risk:"Risk if ignored: a lost parcel claim window can expire; start the trace early so the carrier's search clock is running.",
+  steps:["Note the last scan location and how many days without movement","Ask the carrier to open a trace / investigation and get the case number","Ask the seller to file a carrier inquiry from the shipper side too","Agree a decision date: reship or refund if no scan by then","Keep all replies with dates for a possible claim"],
+  docs:["Last tracking screenshot with dates","Order confirmation and promised delivery date","Carrier trace case number once opened"]},
+ damage:{label:"Damage reported",labelZh:"包裹破损",severity:"Evidence first",baseDays:4,
+  what:"The carrier recorded damage, leakage or repacking. Whether you should accept, refuse or claim depends on evidence gathered before the packaging is thrown away.",
+  risk:"Risk if ignored: claims are often rejected without photos of outer box, inner packing and the damaged item together.",
+  steps:["Photograph outer box (all sides), shipping label and inner packing","Photograph each damaged item next to its packaging","Note damage on the delivery record before signing, or refuse if contents are ruined","File the claim with photos, invoice value and repair/replacement cost","Keep packaging until the claim is settled"],
+  docs:["Photos: outer box, label, inner packing, item","Invoice / proof of item value","Delivery record noting the damage","Repair quote or replacement price if available"]}
+};
+const PARCELS={
+ "PP-CUSTOMS-1042":{type:"customs",lane:"Shenzhen → Los Angeles (air)",eta:"Dec 18",scans:["Dec 10 · Departed Shenzhen hub","Dec 11 · Arrived Los Angeles gateway","Dec 12 · Customs hold — documents requested","Dec 13 · Awaiting importer documents"]},
+ "PP-ADDR-2210":{type:"address",lane:"Guangzhou → Berlin (rail + last mile)",eta:"Dec 16",scans:["Dec 8 · Departed Guangzhou","Dec 13 · Arrived Berlin depot","Dec 14 · Unable to deliver — address incomplete"]},
+ "PP-DELAY-3377":{type:"delay",lane:"Shanghai → Sydney (air)",eta:"Dec 15",scans:["Dec 9 · Departed Shanghai Pudong","Dec 10 · In transit — no scan for 4 days"]},
+ "PP-DAMAGE-4090":{type:"damage",lane:"Yiwu → Toronto (sea + rail)",eta:"Dec 17",scans:["Nov 28 · Departed Yiwu consolidation","Dec 12 · Arrived Toronto, repacked after damage scan","Dec 13 · Held for recipient inspection"]}
+};
+function normalizeId(s){return String(s||"").trim().toUpperCase().replace(/\s+/g,"")}
+function diagnose(id,symptom){
+ const nid=normalizeId(id);
+ if(!nid) return {error:"Enter a tracking ID first."};
+ const p=PARCELS[nid];
+ if(p) return {id:nid,type:p.type,lane:p.lane,eta:p.eta,scans:p.scans,sample:true};
+ if(symptom&&EXCEPTIONS[symptom]) return {id:nid,type:symptom,lane:"Your lane (not a sample parcel)",eta:"—",scans:["No sample scan history — diagnosis based on the symptom you selected."],sample:false};
+ return {error:"That ID is not in the synthetic sample set. Pick a sample above, or choose what the last scan says and diagnose again."};
+}
+function validateAddress(a){
+ const errors={};
+ if(!a.name||a.name.trim().length<2) errors.name="Recipient name is required.";
+ if(!a.street||a.street.trim().length<6) errors.street="Street address looks too short — include building/unit.";
+ if(!a.city||a.city.trim().length<2) errors.city="City is required.";
+ if(!/^[A-Za-z0-9][A-Za-z0-9 -]{2,9}$/.test((a.postal||"").trim())) errors.postal="Postal code format looks invalid.";
+ if(!a.country||a.country.trim().length<2) errors.country="Country is required.";
+ if(!/^\+?\d[\d\s-]{6,}$/.test((a.phone||"").trim())) errors.phone="Phone should include country code, e.g. +86 …";
+ return {valid:Object.keys(errors).length===0,errors};
+}
+function recalcEta(type,extraDelay,today){
+ const base=EXCEPTIONS[type].baseDays;
+ const total=base+Math.max(0,Math.min(14,Number(extraDelay)||0));
+ const d=new Date(today||Date.now()); d.setDate(d.getDate()+total);
+ return {days:total,date:d.toISOString().slice(0,10)};
+}
+function makeReference(id,type){
+ let h=0;const s=normalizeId(id)+"|"+type;
+ for(let i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}
+ return "PP-"+h.toString(36).toUpperCase().padStart(6,"0").slice(0,6);
+}
+function supportScript(lang,o){
+ const ex=EXCEPTIONS[o.type];
+ if(lang==="zh") return `您好，我是${o.name||"收件人"}。我的跨境包裹（单号 ${o.id}，参考码 ${o.ref}）目前状态为「${ex.labelZh}」${o.order?`，订单号 ${o.order}`:""}。\n我已按要求准备相关材料，请确认：1）还缺少哪些文件或信息；2）提交后预计何时放行/重新派送；3）如需补缴费用，请提供官方缴费方式。\n请回复处理进度与新的预计送达日期，谢谢。`;
+ return `Hello, this is ${o.name||"the recipient"}. My cross-border parcel (tracking ${o.id}, reference ${o.ref}) is currently flagged as "${ex.label}"${o.order?`, order ${o.order}`:""}.\nI have prepared the requested documents/information. Please confirm: 1) anything still missing, 2) the expected release/redelivery date after submission, and 3) the official payment channel if duties or fees are due.\nPlease reply with the case status and revised delivery estimate. Thank you.`;
+}
+function progressPct(done,total){return total?Math.round(100*done/total):0}
+/*__LOGIC_END__*/
+
+let current=null, addrValid=false;
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+Object.keys(PARCELS).forEach(id=>{
+ const b=document.createElement("button");b.className="chip";b.textContent=id+" · "+EXCEPTIONS[PARCELS[id].type].label;
+ b.onclick=()=>{$("tracking").value=id;$("symptom").value="";runDiagnose()};$("samples").appendChild(b);
+});
+function runDiagnose(){
+ const r=diagnose($("tracking").value,$("symptom").value);
+ if(r.error){$("diagErr").textContent=r.error;$("result").classList.add("hidden");return}
+ $("diagErr").textContent="";current=r;addrValid=false;$("addrMsg").textContent="";$("resolvedText").textContent="";
+ const ex=EXCEPTIONS[r.type];
+ $("result").classList.remove("hidden");
+ $("sevBadge").textContent=ex.severity;$("sevBadge").className="badge "+(r.type==="delay"?"b-blue":r.type==="damage"?"b-amber":"b-red");
+ $("rType").textContent=ex.label;$("rLane").textContent=r.lane;$("rRef").textContent=makeReference(r.id,r.type);
+ $("rWhat").textContent=ex.what;$("rRisk").textContent=ex.risk;
+ $("rTimeline").innerHTML=r.scans.map(s=>"<li>"+s+"</li>").join("");
+ $("etaOrig").textContent=r.eta;
+ const saved=store.get("pp-progress-"+r.id,{});
+ const mk=(items,prefix,el)=>{el.innerHTML=items.map((t,i)=>`<label class="check"><input type="checkbox" data-k="${prefix}${i}" ${saved[prefix+i]?"checked":""}><span>${t}</span></label>`).join("")};
+ mk(ex.steps,"s",$("steps"));mk(ex.docs,"d",$("docs"));
+ document.querySelectorAll("#steps input,#docs input").forEach(c=>c.onchange=updateProgress);
+ updateEta();updateProgress();
+ $("result").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function updateProgress(){
+ if(!current)return;
+ const boxes=[...document.querySelectorAll("#steps input,#docs input")];
+ const done=boxes.filter(b=>b.checked).length, pct=progressPct(done,boxes.length);
+ $("progBar").style.width=pct+"%";$("progText").textContent=pct+"% ("+done+"/"+boxes.length+")";
+ const saved={};boxes.forEach(b=>saved[b.dataset.k]=b.checked);store.set("pp-progress-"+current.id,saved);
+ const needAddr=current.type==="address";
+ const ready=pct===100&&(!needAddr||addrValid);
+ $("resolveBtn").disabled=!ready;
+ $("statusText").textContent=ready?"All steps complete — ready to submit to the carrier/seller with reference "+makeReference(current.id,current.type)+".":
+   pct<100?"Complete every step and document item above ("+pct+"% so far).":"Steps done — validate the corrected address to finish.";
+}
+function updateEta(){
+ if(!current)return;
+ const r=recalcEta(current.type,$("delayDays").value);
+ $("etaNew").textContent=r.date;
+ $("etaNote").textContent="Estimate = today + "+EXCEPTIONS[current.type].baseDays+" days typical resolution for "+EXCEPTIONS[current.type].label.toLowerCase()+" + "+$("delayDays").value+" extra day(s) before you act. Illustrative only.";
+}
+$("diagnoseBtn").onclick=runDiagnose;
+$("tracking").addEventListener("keydown",e=>{if(e.key==="Enter")runDiagnose()});
+$("delayDays").oninput=updateEta;
+$("addrBtn").onclick=()=>{
+ const a={name:$("aName").value,street:$("aStreet").value,city:$("aCity").value,postal:$("aPostal").value,country:$("aCountry").value,phone:$("aPhone").value};
+ const v=validateAddress(a);addrValid=v.valid;
+ $("addrMsg").innerHTML=v.valid?'<span class="ok">✓ Address looks complete and well-formed.</span>':Object.values(v.errors).map(e=>"• "+e).join("<br>");
+ updateProgress();
+};
+$("genMsg").onclick=()=>{
+ if(!current)return;
+ const o={id:current.id,type:current.type,ref:makeReference(current.id,current.type),name:$("mName").value.trim(),order:$("mOrder").value.trim()};
+ $("msgEn").textContent=supportScript("en",o);$("msgZh").textContent=supportScript("zh",o);
+};
+document.querySelectorAll(".copyBtn").forEach(b=>b.onclick=async()=>{
+ try{await navigator.clipboard.writeText($(b.dataset.target).textContent);$("copyMsg").textContent="Copied ✓"}
+ catch(e){$("copyMsg").textContent="Copy failed — select the text manually."}
+});
+$("resolveBtn").onclick=()=>{$("resolvedText").textContent="✓ Marked ready to submit · Reference "+makeReference(current.id,current.type)+" · Send the message above through the carrier/seller channel and keep their reply."};
+
+/* feedback + gate */
+function renderFeedback(){
+ const list=store.get("pp-feedback",[]);
+ $("fList").innerHTML=list.map(f=>`<li><strong>${f.name}</strong> · clarity ${f.rating}/5 · ${f.at.slice(0,10)} — ${f.bad||f.good||""}</li>`).join("");
+}
+$("fSave").onclick=()=>{
+ const name=$("fName").value.trim();if(!name){$("fMsg").textContent="Add your name/handle so the builder can credit your review.";return}
+ const list=store.get("pp-feedback",[]);
+ list.push({name,rating:$("fRating").value,good:$("fGood").value.trim(),bad:$("fBad").value.trim(),at:new Date().toISOString()});
+ store.set("pp-feedback",list);$("fMsg").textContent="Saved on this device ✓ Export it and send it to the builder.";renderFeedback();
+};
+$("fExport").onclick=()=>{
+ const blob=new Blob([JSON.stringify(store.get("pp-feedback",[]),null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="parcelping-feedback.json";a.click();URL.revokeObjectURL(a.href);
+};
+const GATE=["Gave peer review #1 (45s+ live test)","Gave peer review #2 (45s+ live test)","Received peer review #1","Received peer review #2","Shipped 1 feedback-driven update"];
+function renderGate(){
+ const g=store.get("pp-gate",{});
+ $("gate").innerHTML=GATE.map((t,i)=>`<label class="check"><input type="checkbox" data-g="${i}" ${g[i]?"checked":""}><span>${t}</span></label>`).join("");
+ document.querySelectorAll("#gate input").forEach(c=>c.onchange=()=>{const s=store.get("pp-gate",{});s[c.dataset.g]=c.checked;store.set("pp-gate",s)});
+}
+renderFeedback();renderGate();
+</script>
+</body>
+</html>
